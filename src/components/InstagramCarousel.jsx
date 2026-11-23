@@ -87,6 +87,23 @@ export default function InstagramCarousel() {
   ];
 
   const [posts, setPosts] = useState(defaultPosts);
+  const [failedImages, setFailedImages] = useState({});
+
+  const handleImageError = (postId, fallbackUrl) => {
+    setPosts((prev) =>
+      prev.map((item) => {
+        if (item.id !== postId) return item;
+        if (fallbackUrl && item.image !== fallbackUrl) {
+          return { ...item, image: fallbackUrl, fallbackImage: null };
+        }
+        return item;
+      })
+    );
+
+    if (!fallbackUrl) {
+      setFailedImages((prev) => ({ ...prev, [postId]: true }));
+    }
+  };
 
   // Busca as postagens reais automaticamente do feed configurado
   useEffect(() => {
@@ -101,9 +118,18 @@ export default function InstagramCarousel() {
         const rawPosts = Array.isArray(data) ? data : data.posts;
         if (rawPosts && rawPosts.length > 0) {
           const livePosts = rawPosts.map((post, idx) => {
-            const imageUrl = post.mediaType === 'VIDEO' 
-              ? (post.thumbnailUrl || post.mediaUrl) 
-              : (post.mediaUrl || post.thumbnailUrl);
+            const beholdCdnUrl =
+              post.sizes?.large?.mediaUrl ||
+              post.sizes?.medium?.mediaUrl ||
+              post.sizes?.small?.mediaUrl ||
+              null;
+            const rawMediaUrl =
+              post.mediaType === 'VIDEO'
+                ? post.thumbnailUrl || post.mediaUrl
+                : post.mediaUrl || post.thumbnailUrl;
+
+            const imageUrl = beholdCdnUrl || rawMediaUrl;
+            const fallbackImage = beholdCdnUrl && rawMediaUrl !== beholdCdnUrl ? rawMediaUrl : null;
 
             const cleanCaption = (post.prunedCaption || post.caption || '').trim();
             const firstLine = cleanCaption.split('\n')[0].trim() || 'Post no Instagram';
@@ -114,6 +140,7 @@ export default function InstagramCarousel() {
             return {
               id: post.id || idx,
               image: imageUrl,
+              fallbackImage,
               postUrl: post.permalink || companyConfig.social.instagram,
               tag: post.hashtags && post.hashtags[0] ? `#${post.hashtags[0]}` : `@${data.username || 'instagram'}`,
               title: firstLine.length > 35 ? firstLine.slice(0, 32) + '...' : firstLine,
@@ -211,10 +238,11 @@ export default function InstagramCarousel() {
                   <div className="aspect-square w-full relative overflow-hidden bg-black flex items-center justify-center">
                     
                     {/* Imagem Real do Post em Destaque Limpo */}
-                    {post.image ? (
+                    {post.image && !failedImages[post.id] ? (
                       <img
                         src={post.image}
                         alt={post.title || 'Post do Instagram'}
+                        onError={() => handleImageError(post.id, post.fallbackImage)}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                       />
