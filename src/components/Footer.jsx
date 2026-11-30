@@ -51,7 +51,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="mailto:contato@grupoaetech.com.br"
+                href={`mailto:${companyConfig.email}`}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider text-slate-300 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 transition-all text-center"
               >
                 <Mail className="w-4 h-4 text-[#C5A059]" />
@@ -163,8 +163,8 @@ export default function Footer() {
                 <Mail className="w-5 h-5 text-[#C5A059] flex-shrink-0 mt-0.5" />
                 <div>
                   <div className="text-xs text-slate-500 font-medium">E-mail Corporativo</div>
-                  <a href="mailto:contato@grupoaetech.com.br" className="text-white hover:text-[#C5A059] transition-colors">
-                    contato@grupoaetech.com.br
+                  <a href={`mailto:${companyConfig.email}`} className="text-white hover:text-[#C5A059] transition-colors">
+                    {companyConfig.email}
                   </a>
                 </div>
               </li>

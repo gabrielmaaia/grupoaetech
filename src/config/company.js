@@ -6,7 +6,7 @@ export const companyConfig = {
     'Potencializamos a eficiência e segurança do seu negócio através de automação avançada de processos, infraestrutura de dados de alta resiliência e desenvolvimento de sistemas sob medida.',
   domain: 'aetech-se.com.br',
   domainUrl: 'https://www.aetech-se.com.br',
-  email: 'contato@grupoaetech.com.br',
+  email: 'contato@aetech-se.com.br',
   phoneDisplay: '+55 (79) 98157-2444',
   whatsappRaw: '5579981572444',
   location: {
