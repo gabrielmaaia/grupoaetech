@@ -154,8 +154,8 @@ export default function Footer() {
                 <Globe className="w-5 h-5 text-[#C5A059] flex-shrink-0 mt-0.5" />
                 <div>
                   <div className="text-xs text-slate-500 font-medium">Domínio Oficial</div>
-                  <a href="https://grupoaetech.com.br" className="text-white hover:text-[#C5A059] transition-colors">
-                    grupoaetech.com.br
+                  <a href={companyConfig.domainUrl} className="text-white hover:text-[#C5A059] transition-colors">
+                    {companyConfig.domain}
                   </a>
                 </div>
               </li>

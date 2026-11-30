@@ -4,11 +4,11 @@ export const companyConfig = {
   tagline: 'Engenharia para organizações inteligentes',
   description:
     'Potencializamos a eficiência e segurança do seu negócio através de automação avançada de processos, infraestrutura de dados de alta resiliência e desenvolvimento de sistemas sob medida.',
-  domain: 'grupoaetech.com.br',
-  domainUrl: 'https://grupoaetech.com.br',
+  domain: 'aetech-se.com.br',
+  domainUrl: 'https://www.aetech-se.com.br',
   email: 'contato@grupoaetech.com.br',
-  phoneDisplay: import.meta.env.VITE_PHONE_DISPLAY || '+55 (79) 98157-2444',
-  whatsappRaw: import.meta.env.VITE_WHATSAPP_RAW || '5579981572444',
+  phoneDisplay: '+55 (79) 98157-2444',
+  whatsappRaw: '5579981572444',
   location: {
     city: 'Aracaju',
     state: 'Sergipe',
@@ -16,9 +16,9 @@ export const companyConfig = {
     display: 'Aracaju, Sergipe - Brasil',
   },
   social: {
-    whatsapp: `https://wa.me/${import.meta.env.VITE_WHATSAPP_RAW || '5579981572444'}`,
+    whatsapp: 'https://wa.me/5579981572444',
     instagram: 'https://instagram.com/aetech.se',
-    facebook: 'https://facebook.com/grupoaetech',
+    facebook: 'https://www.facebook.com/profile.php?id=61596705390191',
   },
   instagramFeedId: import.meta.env.VITE_INSTAGRAM_FEED_ID || 'xbR67YOVCvnd36PX7ZL4',
   services: [
