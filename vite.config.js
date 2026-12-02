@@ -7,11 +7,8 @@ function localApiDevPlugin() {
     name: 'local-api-dev',
     configureServer(server) {
       const env = loadEnv(server.config.mode, process.cwd(), '');
-      if (env.BASE44_LEAD_ENDPOINT) {
-        process.env.BASE44_LEAD_ENDPOINT = env.BASE44_LEAD_ENDPOINT;
-      }
-      if (env.LEAD_WEBHOOK_KEY) {
-        process.env.LEAD_WEBHOOK_KEY = env.LEAD_WEBHOOK_KEY;
+      if (env.LEAD_WEBHOOK_URL) {
+        process.env.LEAD_WEBHOOK_URL = env.LEAD_WEBHOOK_URL;
       }
 
       server.middlewares.use('/api/receive-lead', (req, res, next) => {

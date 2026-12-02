@@ -35,11 +35,10 @@ export default async function handler(req, res) {
     return res.status(403).json({ error: 'Origem não autorizada.' });
   }
 
-  const endpoint = (process.env.BASE44_LEAD_ENDPOINT || '').trim().replace(/\/+$/, '');
-  const webhookKey = (process.env.LEAD_WEBHOOK_KEY || '').trim();
+  const webhookUrl = (process.env.LEAD_WEBHOOK_URL || '').trim();
 
-  if (!endpoint || !webhookKey) {
-    console.error('Configuração de integração de leads ausente no servidor.');
+  if (!webhookUrl) {
+    console.error('Configuração de webhook de leads ausente no servidor.');
     return res.status(500).json({ error: 'Serviço temporariamente indisponível.' });
   }
 
@@ -83,8 +82,7 @@ export default async function handler(req, res) {
   };
 
   try {
-    const targetUrl = `${endpoint}?key=${encodeURIComponent(webhookKey)}`;
-    const upstreamResponse = await fetch(targetUrl, {
+    const upstreamResponse = await fetch(webhookUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
